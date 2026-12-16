@@ -304,7 +304,22 @@ footer { padding: 48px 0 40px; }
 <a href="#faq">FAQ</a>
 </nav>
 <div style="display:flex; gap:10px; align-items:center;">
-<a href="use-seemysite-in-your-language.html" title="Translate SeeMySite into your language" style="display:inline-flex; align-items:center; gap:6px; font-size:14.5px; font-weight:600; color:var(--ink-soft); text-decoration:none; white-space:nowrap;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/></svg>Translate</a>
+<a id="translate-link" href="use-seemysite-in-your-language.html" title="Translate SeeMySite into your language" style="display:inline-flex; align-items:center; gap:6px; font-size:14.5px; font-weight:600; color:var(--ink-soft); text-decoration:none; white-space:nowrap;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/></svg>Translate</a>
+<script>
+(function () {
+  var a = document.getElementById('translate-link'); if (!a) return;
+  var h = location.hostname, p = location.pathname;
+  if (/\.translate\.goog$/.test(h)) {
+    var o = h.replace(/\.translate\.goog$/, '').replace(/--/g, '~').replace(/-/g, '.').replace(/~/g, '-');
+    a.href = 'https://' + o + p; a.title = 'Show the original English page'; a.lastChild.nodeValue = 'Show original'; return;
+  }
+  var l = (navigator.language || 'en').toLowerCase(), c = l.split('-')[0];
+  if (!c || c === 'en') return;
+  if (c === 'zh') c = /tw|hk|hant/.test(l) ? 'zh-TW' : 'zh-CN'; else if (c === 'nb' || c === 'nn') c = 'no'; else if (c === 'fil') c = 'tl';
+  a.href = 'https://' + h.replace(/-/g, '--').replace(/\./g, '-') + '.translate.goog' + p + '?_x_tr_sl=en&_x_tr_tl=' + c + '&_x_tr_hl=' + c + '&_x_tr_pto=wapp';
+  a.title = 'Translate this page';
+})();
+</script>
 <a href="https://seemysite-app.vercel.app/login" class="nav-links mobile-hide" style="font-weight:600;">Sign in</a>
 <a href="https://seemysite-app.vercel.app/signup" class="btn btn-primary btn-sm">Start free trial</a>
 </div>
